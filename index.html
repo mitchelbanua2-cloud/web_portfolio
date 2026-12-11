@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - Mitchel L Banua</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .portfolio-card {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid #334155;
+            border-top: 4px solid #38bdf8;
+            border-radius: 12px;
+            max-width: 680px;
+            width: 100%;
+            padding: 40px 36px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            color: #38bdf8;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: #e2e8f0;
+            margin-top: 26px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 6px;
+        }
+
+        .hero-name {
+            font-size: 1.65rem;
+            color: #fbbf24;
+            border-bottom: none;
+            margin-top: 4px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .skills-bar {
+            display: inline-block;
+            background: #0f172a;
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .contact-link {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Individual Animated Letter Styling */
+        .moving-letter {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(22px) rotate(-6deg);
+            animation: letterSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        /* Continuous subtle wave on the main name */
+        .wave-text .moving-letter {
+            animation:
+                letterSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                letterFloat 2.6s ease-in-out infinite;
+        }
+
+        /* Interactive lift when hovering over any letter */
+        .moving-letter:hover {
+            transform: translateY(-6px) scale(1.15);
+            color: #38bdf8;
+            cursor: default;
+        }
+
+        @keyframes letterSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        @keyframes letterFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="portfolio-card">
+        <h1 class="animate-letters">My Portfolio</h1>
+        <h2 class="hero-name animate-letters wave-text">Hello! I'm Mitchel L Banua</h2>
+        <p>I am a student of Industrial Electricity.</p>
+
+        <h2 class="animate-letters">My Skills</h2>
+        <p class="skills-bar animate-letters">HTML | CSS | JavaScript</p>
+
+        <h2 class="animate-letters">My Projects</h2>
+        <p>My First Website</p>
+
+        <h2 class="animate-letters">Contact Me</h2>
+        <p><a class="contact-link" href="mailto:nilobutay8@gmail.com">nilobutay8@gmail.com</a></p>
+    </main>
+
+    <script>
+        // Split text into individual <span> elements so each letter can move independently
+        document.querySelectorAll('.animate-letters').forEach((element, blockIndex) => {
+            const text = element.textContent;
+            element.textContent = '';
+
+            [...text].forEach((char, charIndex) => {
+                const span = document.createElement('span');
+                span.className = 'moving-letter';
+                // Preserve spaces so words don't collapse together
+                span.innerHTML = char === ' ' ? '&nbsp;' : char;
+
+                // Stagger each letter's animation delay
+                const entranceDelay = (blockIndex * 0.2) + (charIndex * 0.04);
+                const waveDelay = charIndex * 0.08;
+
+                if (element.classList.contains('wave-text')) {
+                    span.style.animationDelay = `${entranceDelay}s, ${entranceDelay + 0.6 + waveDelay}s`;
+                } else {
+                    span.style.animationDelay = `${entranceDelay}s`;
+                }
+
+                element.appendChild(span);
+            });
+        });
+    </script>
+
+</body>
+</html>
